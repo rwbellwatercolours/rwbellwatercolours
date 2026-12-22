@@ -120,6 +120,16 @@ the grid falls back to the full-size file — nothing breaks, it just gets slow.
 The About-page portraits deliberately do **not** use thumbnails: they render
 around 700px wide, so they pass `useThumb` as false in `renderAbout`.
 
+## Sharing image
+
+`index.html` and `about.html` carry Open Graph tags so a shared link shows a
+painting (currently Lily Pads No.2, Brick Works). The picture is
+`assets/share.jpg`, a 1200 x 630 JPEG — kept out of `images/` so
+`add-images.py` never files it as a painting. Its `og:image` URL is the one
+deliberate exception to "all paths are relative": link previews need a full
+`https://rwbellwatercolours.com/...` address. To change it, replace the file
+and update `og:image:alt` in both pages.
+
 ## Things that are easy to get wrong
 
 - All asset paths are **relative**, not root-absolute, so the site works when
